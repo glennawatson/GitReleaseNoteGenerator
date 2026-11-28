@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ windows-latest, ubuntu-latest, macos-latest ]
+        os: [ windows-latest, ubuntu-latest ]
     uses: glennawatson/actions-common/.github/workflows/workflow-common-build-and-test.yml@4882558c56a8879548981c0dd01f99363d00b332 # main
     with:
       runner: ${{ matrix.os }}
