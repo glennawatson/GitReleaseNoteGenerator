@@ -45,13 +45,13 @@ jobs:
         ref: ${{ inputs.sourceRef }}
         fetch-depth: 0
     - name: Setup .NET Environment
-      uses: glennawatson/actions-common/.github/actions/dotnet-environment@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/dotnet-environment@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       with:
         stamp-version: 'false'
     - name: Compute version and tag
       if: inputs.bump != '(pick one)' && inputs.versionOverride == ''
       id: bump
-      uses: glennawatson/actions-common/.github/actions/compute-version-and-tag@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/compute-version-and-tag@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       with:
         bump: ${{ inputs.bump }}
         tag-prefix: 'v'
@@ -59,7 +59,7 @@ jobs:
         push-tag: 'false'
     - name: Resolve release tag
       id: tagname
-      uses: glennawatson/actions-common/.github/actions/release-tag-resolve@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/release-tag-resolve@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       with:
         bump-tag: ${{ steps.bump.outputs.tag }}
         bump-prerelease: ${{ steps.bump.outputs.prerelease }}
@@ -67,11 +67,11 @@ jobs:
         tag-prefix: v
     - name: Stamp version with MinVer
       id: minver
-      uses: glennawatson/actions-common/.github/actions/minver@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/minver@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       with:
         version-override: ${{ inputs.versionOverride != '' && inputs.versionOverride || steps.bump.outputs.version }}
     - name: Build
-      uses: glennawatson/actions-common/.github/actions/dotnet-build@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/dotnet-build@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       with:
         solution-file: GitReleaseNoteGenerator.slnx
     - name: Generate release notes
@@ -109,7 +109,7 @@ jobs:
       CERTUM_CERT_FINGERPRINT: ${{ secrets.CERTUM_CERT_FINGERPRINT }}
     steps:
     - name: Setup .NET Environment
-      uses: glennawatson/actions-common/.github/actions/dotnet-environment@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/dotnet-environment@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       with:
         stamp-version: 'false'
     - name: Download unsigned packages
@@ -118,7 +118,7 @@ jobs:
         name: unsigned-nuget
         path: signed
     - name: Sign packages with Certum SimplySign
-      uses: glennawatson/actions-common/.github/actions/certum-sign@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/certum-sign@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       with:
         packages-glob: 'signed/*.nupkg'
     - name: Upload signed packages
@@ -176,7 +176,7 @@ jobs:
         name: release-notes
         path: .
     - name: Create GitHub Release
-      uses: glennawatson/actions-common/.github/actions/github-release-create@381282a6137c4f3c099ff80d9ee909e5d262998a
+      uses: glennawatson/actions-common/.github/actions/github-release-create@3b31df642f2c2d4ebeeb770b3b5d715f3a324bcc
       env:
         GH_TOKEN: ${{ github.token }}
       with:
