@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   sonarcloud:
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-sonarcloud.yml@4882558c56a8879548981c0dd01f99363d00b332 # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-sonarcloud.yml@ead59b84e2a4a83b6d1c94d1a8f4985bca437f95 # main
     with:
       solutionFile: GitReleaseNoteGenerator.slnx
       runsOn: ubuntu-latest
