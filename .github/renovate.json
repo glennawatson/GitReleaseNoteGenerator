@@ -17,6 +17,9 @@
   "semanticCommitType": "build",
   "semanticCommitScope": "deps",
   "commitMessageAction": "bump",
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": false,
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "schedule": ["at any time"],
@@ -51,23 +54,7 @@
       "description": "Pinning names the group it pins rather than the generic dependencies topic.",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["pin", "pinDigest"],
-      "group": {
-        "commitMessageTopic": "GitHub Actions digests"
-      }
-    },
-    {
-      "description": "Minor, patch and digest updates to actions from GitHub merge automatically.",
-      "matchManagers": ["github-actions"],
-      "matchPackageNames": ["/^actions\\//", "/^github\\//"],
-      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
-      "automerge": true
-    },
-    {
-      "description": "Digest updates to the ReactiveUI signing image merge automatically.",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/reactiveui/certum-signer"],
-      "matchUpdateTypes": ["digest", "pin", "pinDigest"],
-      "automerge": true
+      "group": { "commitMessageTopic": "GitHub Actions digests" }
     },
     {
       "description": "Keep .NET 10 package entries on 10.x.",
@@ -102,6 +89,29 @@
       "ignoreUnstable": false,
       "groupName": ".NET 11 packages",
       "groupSlug": "dotnet-11"
+    },
+    {
+      "description": "The shared actions are pinned to a main commit; one PR moves every reference.",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["glennawatson/actions-common"],
+      "groupName": "shared GitHub Actions"
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Packages a file-based app pins inline with #:package Name@Version. Versionless #:package lines take their version from Directory.Packages.props, which the nuget manager already reads.",
+      "customType": "regex",
+      "managerFilePatterns": ["/\\.cs$/"],
+      "matchStrings": ["(?m)^#:package\\s+(?<depName>[^@\\s]+)@(?<currentValue>\\S+)"],
+      "datasourceTemplate": "nuget"
+    },
+    {
+      "description": "MSBuild SDKs a file-based app pins inline with #:sdk Name@Version.",
+      "customType": "regex",
+      "managerFilePatterns": ["/\\.cs$/"],
+      "matchStrings": ["(?m)^#:sdk\\s+(?<depName>[^@\\s]+)@(?<currentValue>\\S+)"],
+      "datasourceTemplate": "nuget",
+      "depTypeTemplate": "msbuild-sdk"
     }
   ]
 }
