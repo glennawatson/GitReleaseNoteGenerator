@@ -46,7 +46,7 @@ public static class GitHubClientFactory
         var httpClient = new HttpClient(handler, disposeHandler: false) { BaseAddress = ApiBaseAddress };
         ConfigureDefaultHeaders(httpClient, token);
 
-        return RestService.For<IGitHubApi>(httpClient, Settings);
+        return RestService.ForGenerated<IGitHubApi>(httpClient, Settings);
     }
 
     /// <summary>Applies the GitHub-required User-Agent, media type, API version, and authorization headers.</summary>
