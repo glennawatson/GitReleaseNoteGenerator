@@ -1,5 +1,15 @@
-# Security policy
+# Security Policy
 
-Report security issues privately through [GitHub's vulnerability report form](https://github.com/glennawatson/GitReleaseNoteGenerator/security/advisories/new).
+## Supported versions
 
-Include the affected version, what an attacker could gain, and enough detail to investigate. Remove personal data from any sample files. Use the private report to coordinate public disclosure while a fix is being prepared.
+Security fixes ship in the latest release of GitReleaseNoteGenerator. Include the version or commit you tested.
+
+## Reporting a vulnerability
+
+Use GitHub's private vulnerability reporting form for GitReleaseNoteGenerator. Keep security reports and sample files in the private advisory thread.
+
+**[Report a vulnerability](https://github.com/glennawatson/GitReleaseNoteGenerator/security/advisories/new)**
+
+Describe the steps to reproduce the issue, the environment you tested and the impact. If a small project or sample file helps reproduce it, remove credentials and personal data before attaching it.
+
+The maintainer will acknowledge the report and post updates in the thread. After a fix ships, the maintainer will coordinate disclosure and credit you in the advisory unless you prefer to stay anonymous.
