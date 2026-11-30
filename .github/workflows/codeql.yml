@@ -14,9 +14,13 @@ permissions:
   packages: read
   actions: read
 
+concurrency:
+  group: codeql-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   analyze:
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@e793ab9257b1b034ed5cb9695609338317ea1221 # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@6c0a6f8ac8ac509e04581ee4b15e3a14aa7da7e9 # main
     with:
       solutionFile: GitReleaseNoteGenerator.slnx
       csharpRunsOn: ubuntu-latest

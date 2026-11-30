@@ -9,9 +9,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: sonarcloud-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   sonarcloud:
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-sonarcloud.yml@e793ab9257b1b034ed5cb9695609338317ea1221 # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-sonarcloud.yml@6c0a6f8ac8ac509e04581ee4b15e3a14aa7da7e9 # main
     with:
       solutionFile: GitReleaseNoteGenerator.slnx
       runsOn: ubuntu-latest
