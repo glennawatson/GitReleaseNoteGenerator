@@ -9,10 +9,7 @@ on:
     - cron: '17 9 * * 2'
 
 permissions:
-  security-events: write
   contents: read
-  packages: read
-  actions: read
 
 concurrency:
   group: codeql-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
@@ -20,7 +17,12 @@ concurrency:
 
 jobs:
   analyze:
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@6c0a6f8ac8ac509e04581ee4b15e3a14aa7da7e9 # main
+    permissions:
+      contents: read
+      actions: read
+      packages: read
+      security-events: write
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@927f58aac5ffe9096108af8d10e48572c6dfc8f7 # main
     with:
       solutionFile: GitReleaseNoteGenerator.slnx
       csharpRunsOn: ubuntu-latest

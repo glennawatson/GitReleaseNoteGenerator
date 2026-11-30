@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   sonarcloud:
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-sonarcloud.yml@6c0a6f8ac8ac509e04581ee4b15e3a14aa7da7e9 # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-sonarcloud.yml@927f58aac5ffe9096108af8d10e48572c6dfc8f7 # main
     with:
       solutionFile: GitReleaseNoteGenerator.slnx
       runsOn: ubuntu-latest
