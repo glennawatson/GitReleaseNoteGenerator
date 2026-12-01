@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ windows-latest, ubuntu-latest ]
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-build-and-test.yml@2125e79bf09dea49223118573fb75c24ea63a507 # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-build-and-test.yml@804f9721db60cf942baca54589e93202bcf2ab1c # main
     with:
       runner: ${{ matrix.os }}
       solutionFile: GitReleaseNoteGenerator.slnx
