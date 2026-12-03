@@ -15,17 +15,39 @@ concurrency:
 
 jobs:
   build:
-    name: Build and test (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ windows-latest, ubuntu-latest ]
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-build-and-test.yml@804f9721db60cf942baca54589e93202bcf2ab1c # main
+    name: Build and test
+    permissions:
+      contents: read
+      actions: write
+      pull-requests: write
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-setup-and-build.yml@fa2734ed6e2a7861ad8fdd23506b22ae6ac4e0bd # main
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      SNYK_ORG_ID: ${{ secrets.SNYK_ORG_ID }}
     with:
-      runner: ${{ matrix.os }}
       solutionFile: GitReleaseNoteGenerator.slnx
       minverTagPrefix: v
+      minverMinimumMajorMinor: '1.0'
+      uploadCodecov: false
       # The .NET 10 SDK supplies the runtime needed by the net10.0 tests.
       dotnetVersions: |
         10.0.x
         11.0.x
+      sonarExclusions: '**/tests/**'
+      sonarCoverageExclusions: '**/tests/**'
+      sonarCpdExclusions: '**/tests/**'
+      sonarTestExclusions: '**/tests/**'
+
+  # The branch ruleset requires only this check. It waits for every other job and fails when any of them failed or
+  # was cancelled, so skipped jobs count as passing and a new job needs no ruleset change.
+  ci-result:
+    name: ci-result
+    if: always()
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Fail when a job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
