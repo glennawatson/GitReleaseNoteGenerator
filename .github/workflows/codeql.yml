@@ -22,7 +22,7 @@ jobs:
       actions: read
       packages: read
       security-events: write
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@591a40eeae256b5766431a23856f0dd5b62d8e35 # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@fac5107c46ac6fdb53ed68237526416bc388769a # main
     with:
       solutionFile: GitReleaseNoteGenerator.slnx
       csharpRunsOn: ubuntu-latest
